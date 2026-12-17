@@ -129,35 +129,6 @@ html { scroll-padding-top: 64px; }
 @media (max-width: 640px) { [data-theme="dark"] .rh { background: rgba(18,18,18,.5); } }
 @media (prefers-reduced-motion: reduce) { .rh, .rh__panel { transition: none; } }
 </style>
-<div class="rh" id="rh">
-  <div class="wrap rh__in">
-    <a class="rh__name" href="#cover">Hadas Karni</a>
-    <div class="rh__r">
-      <a class="tool tool--cv" href="https://www.hadas-karni.com/cv.pdf">CV</a>
-      <button class="tool" type="button" data-theme-proxy aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-      <button class="rh__btn" type="button" aria-expanded="false" aria-controls="rh-links" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-    <div class="rh__panel" id="rh-links">
-      <nav class="rh__links" aria-label="Sections">
-      <a href="#story"><span>04</span>The story</a>
-      <a href="#career"><span>10</span>Career</a>
-      <a href="#work"><span>16</span>Work</a>
-      <a href="#how"><span>26</span>How I work</a>
-      <a href="#lab"><span>28</span>Lab</a>
-      <a href="#brand"><span>29</span>Picaso</a>
-      <a href="#contact"><span>32</span>Contact</a>
-    </nav>
-      <section class="xo" data-xo aria-label="Tic tac toe">
-        <p class="xo__k">Quick break</p>
-        <h2 class="xo__t">Tic tac toe against me?</h2>
-        <div class="xo__board"></div>
-        <p class="xo__status" aria-live="polite">Your move. You're X.</p>
-        <button class="xo__again" type="button" hidden>Play again</button>
-      </section>
-    </div>
-  </div>
-</div>
-
 <!-- ================= COVER ================= -->
 <style>
 .cover { position: relative; min-height: calc(100svh - 62px); background: linear-gradient(180deg, var(--studio-1), var(--studio-2)); color: #111; overflow: hidden; display: flex; flex-direction: column; }
@@ -256,6 +227,35 @@ html { scroll-padding-top: 64px; }
   </div>
   <div class="wrap cover__foot mono"><span data-i18n="cov.f1">Product Manager · AI products, design and building</span><span>hadas-karni.com</span></div>
 </header>
+<div class="rh" id="rh">
+  <div class="wrap rh__in">
+    <a class="rh__name" href="#cover">Hadas Karni</a>
+    <div class="rh__r">
+      <a class="tool tool--cv" href="https://www.hadas-karni.com/cv.pdf">CV</a>
+      <button class="tool" type="button" data-theme-proxy aria-label="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+      <button class="rh__btn" type="button" aria-expanded="false" aria-controls="rh-links" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="rh__panel" id="rh-links">
+      <nav class="rh__links" aria-label="Sections">
+      <a href="#story"><span>04</span>The story</a>
+      <a href="#career"><span>10</span>Career</a>
+      <a href="#work"><span>16</span>Work</a>
+      <a href="#how"><span>26</span>How I work</a>
+      <a href="#lab"><span>28</span>Lab</a>
+      <a href="#brand"><span>29</span>Picaso</a>
+      <a href="#contact"><span>32</span>Contact</a>
+    </nav>
+      <section class="xo" data-xo aria-label="Tic tac toe">
+        <p class="xo__k">Quick break</p>
+        <h2 class="xo__t">Tic tac toe against me?</h2>
+        <div class="xo__board"></div>
+        <p class="xo__status" aria-live="polite">Your move. You're X.</p>
+        <button class="xo__again" type="button" hidden>Play again</button>
+      </section>
+    </div>
+  </div>
+</div>
+
 
 <main>
 
@@ -1146,7 +1146,7 @@ html { scroll-padding-top: 64px; }
 <script>
 (()=>{const rh=document.getElementById('rh'),btn=rh.querySelector('.rh__btn'),links=[...rh.querySelectorAll('.rh__links a')],cover=document.getElementById('cover');
 const close=()=>{rh.classList.remove('is-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');document.body.style.overflow='';};
-const toggle=()=>{const o=rh.classList.toggle('is-open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';if(o)btn.focus();};
+const toggle=()=>{if(!rh.classList.contains('is-open')&&rh.getBoundingClientRect().top>1){window.scrollTo({top:rh.getBoundingClientRect().top+scrollY,behavior:'instant'});}const o=rh.classList.toggle('is-open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';if(o)btn.focus();};
 btn.addEventListener('click',toggle);document.querySelector('.tool--menu').addEventListener('click',toggle);
 rh.querySelector('[data-theme-proxy]').addEventListener('click',()=>document.getElementById('theme').click());
 links.forEach(a=>a.addEventListener('click',close));
