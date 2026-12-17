@@ -643,11 +643,13 @@ html { scroll-padding-top: 64px; }
   .cs--3 { grid-template-columns: minmax(0, 1fr); }
 }
 @font-face{font-family:'Archivo Black';src:url(fonts/archivo-black.woff2) format('woff2');font-display:swap}
-.pf__art { display: block; margin-top: clamp(28px, 4vw, 48px); overflow: hidden; border: 1.5px solid var(--ink); }
-.pf__art img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-.pf__art:hover img { transform: scale(1.02); }
-[data-theme="dark"] .pf__art img { filter: brightness(.9); }
-@media (max-width: 640px) { .pf__art img { aspect-ratio: 4 / 3; } }
+.pf__art { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: clamp(14px, 2.4vw, 36px); margin-top: clamp(28px, 4vw, 48px); aspect-ratio: 2 / 1; padding-top: clamp(28px, 4vw, 56px); overflow: hidden; background: var(--gbg); text-decoration: none; }
+[data-theme="dark"] .pf__art { background: var(--gbg-d); }
+.pf__art img { display: block; width: clamp(110px, 21%, 280px); height: auto; border-radius: clamp(12px, 1.4vw, 20px); box-shadow: 0 1px 2px rgba(20,18,40,.08), 0 22px 44px -14px rgba(20,18,40,.32); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.pf__art img:nth-child(2) { margin-top: clamp(28px, 4vw, 64px); }
+.pf__art:hover img { transform: translateY(-8px); }
+.pf__art:hover img:nth-child(2) { transform: translateY(-14px); }
+@media (max-width: 640px) { .pf__art { aspect-ratio: 4 / 3; gap: 10px; } .pf__art img { width: 30%; } }
 .pf--pic { border-bottom: 0; }
 .work .pf:last-child { border-bottom: 0; }
 .work { padding-bottom: clamp(64px, 8vw, 112px); }
@@ -713,7 +715,7 @@ html { scroll-padding-top: 64px; }
           </div>
         </div>
       </div>
-      <a class="pf__art" href="work/miyad.html" aria-label="Read the full case study"><img src="img/miyad-art.jpg" width="1200" height="900" loading="lazy" alt="The Miyad board: items with their status, and a button to post a new listing"></a>
+      <a class="pf__art" href="work/miyad.html" style="--gbg:#E7EEE6;--gbg-d:#1A291E" aria-label="Miyad screens: the board, posting with AI, and the pickup queue. Read the full case study"><img src="img/miyad-1.jpg" width="720" height="1560" loading="lazy" alt=""><img src="img/miyad-2.jpg" width="720" height="1560" loading="lazy" alt=""><img src="img/miyad-3.jpg" width="720" height="1560" loading="lazy" alt=""></a>
     </div>
 
     <!-- TURA -->
@@ -727,7 +729,7 @@ html { scroll-padding-top: 64px; }
           </div>
         </div>
       </div>
-      <a class="pf__art" href="work/tura.html" aria-label="Read the full case study"><img src="img/tura-art.jpg" width="1200" height="900" loading="lazy" alt="Tura: activities near you, like neighborhood soccer and a baking workshop, with spots left"></a>
+      <a class="pf__art" href="work/tura.html" style="--gbg:#EFEBE4;--gbg-d:#2B241B" aria-label="Tura screens: the feed, a tura, and choosing kids. Read the full case study"><img src="img/tura-1.jpg" width="720" height="1560" loading="lazy" alt=""><img src="img/tura-4.jpg" width="720" height="1560" loading="lazy" alt=""><img src="img/tura-5.jpg" width="720" height="1560" loading="lazy" alt=""></a>
     </div>
 
     <!-- BLI LETAEM -->
@@ -741,7 +743,7 @@ html { scroll-padding-top: 64px; }
           </div>
         </div>
       </div>
-      <a class="pf__art" href="work/bli-letaem.html" aria-label="Read the full case study"><img src="img/bli-art.jpg" width="1200" height="900" loading="lazy" alt="Maya's board in Bli Letaem: friends who are free today, each with a Works for us button"></a>
+      <a class="pf__art" href="work/bli-letaem.html" style="--gbg:#ECEAF7;--gbg-d:#211E35" aria-label="Bli Letaem screens: the board, the free now form, and the personal area. Read the full case study"><img src="img/bli-1.jpg" width="388" height="850" loading="lazy" alt=""><img src="img/bli-2.jpg" width="388" height="850" loading="lazy" alt=""><img src="img/bli-3.jpg" width="388" height="850" loading="lazy" alt=""></a>
     </div>
   </div>
 </section>
