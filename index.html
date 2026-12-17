@@ -213,6 +213,7 @@ html { scroll-padding-top: 64px; }
     <div class="lines">
       <a href="#story"><span class="mono k" data-i18n="cov.k1">Cover story</span><span class="lead" data-i18n="cov.lead">She takes complex problems and turns them into <em>products that work.</em></span></a>
       <p class="ctas"><a class="primary" href="#contact" data-i18n="cta.talk">Get in touch</a><a href="https://www.hadas-karni.com/cv.pdf" data-i18n="cta.cv">Download CV (PDF) <span class="arr">↓</span></a></p>
+      <a class="cover__short" href="#tldr">Short on time? Read it in 30 seconds ↓</a>
     </div>
     <figure class="figure">
       <div class="ph">
@@ -239,6 +240,7 @@ html { scroll-padding-top: 64px; }
     </div>
     <div class="rh__panel" id="rh-links">
       <nav class="rh__links" aria-label="Sections">
+      <a href="#tldr"><span>02</span>In 30 seconds</a>
       <a href="#story"><span>04</span>The story</a>
       <a href="#career"><span>10</span>Career</a>
       <a href="#work"><span>16</span>Work</a>
@@ -263,6 +265,20 @@ html { scroll-padding-top: 64px; }
 
 <!-- ================= EDITOR'S NOTE ================= -->
 <style>
+.tldr { padding: var(--sec) 0 0; scroll-margin-top: 64px; }
+.tldr__t { margin-top: clamp(24px, 3vw, 40px); font: 700 clamp(48px, 7vw, 104px)/.86 var(--display); text-transform: uppercase; }
+.tldr__rows { margin: clamp(20px, 3vw, 36px) 0 0; border-top: 2px solid var(--ink); }
+.tldr__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.tldr__row dt b { display: block; font: 700 clamp(30px, 3vw, 42px)/.95 var(--display); text-transform: uppercase; }
+.tldr__row dt span { display: block; margin-top: 6px; font-size: 18px; line-height: 1.4; color: var(--ink-2); }
+.tldr__row dd { margin: 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--accent); font-size: 17px; line-height: 1.5; color: var(--muted); }
+.tldr__next { margin: 24px 0 18px; font-size: 19px; color: var(--ink-2); }
+.tldr__next b { margin-inline-end: 10px; font: 500 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+.tldr__ctas a { color: var(--ink); }
+.tldr__ctas a.primary { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+@media (max-width: 760px) { .tldr__row { grid-template-columns: minmax(0, 1fr); gap: 10px; } }
+.lines a.cover__short, .cover__short { display: inline-block; border-top: 0; padding-top: 0; margin-top: 14px; font: 400 13px/1.4 var(--mono); color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+.cover__short:hover { color: var(--accent); }
 .note { padding: var(--sec) 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); }
 .note__k { padding-top: 12px; border-top: 2px solid var(--ink); }
 .note__body { padding-top: 12px; border-top: 2px solid var(--ink); }
@@ -273,12 +289,17 @@ html { scroll-padding-top: 64px; }
 .note__sweet b { color: var(--ink); }
 @media (max-width: 860px) { .note { grid-template-columns: minmax(0, 1fr); gap: 0; } .note__body { border-top: 0; } }
 </style>
-<section class="wrap note" aria-label="From the editor" data-i18n-attr="aria-label:note.k">
-  <div class="note__k mono" data-i18n="note.k">From the editor</div>
-  <div class="note__body">
-    <p class="note__sub fill" data-i18n="cov.sub">Product leader with a background in design and frontend development. At Wix, I led a team of 13 and shipped 30+ complex components for a global launch, on time. Today, I take ideas from problem to working product, end to end, using AI to move faster and test earlier.</p>
-    <p class="note__sweet" data-i18n="cov.sweet"><b>My sweet spot:</b> product roles where design, technology and AI meet. I like figuring out what needs to exist, why it matters, and how to get it into people's hands.</p>
-  </div>
+<section class="wrap tldr" id="tldr" aria-labelledby="h-tldr">
+  <div class="folio mono"><span>In 30 seconds</span><span>p. 02</span></div>
+  <h2 class="tldr__t" id="h-tldr">The short version</h2>
+  <dl class="tldr__rows">
+    <div class="tldr__row"><dt><b>Product thinker</b><span>I figure out what's worth building.</span></dt><dd>Rounded cut QA from 2 or 3 rounds to 1, once we moved it to the people who felt the problem.</dd></div>
+    <div class="tldr__row"><dt><b>Builder</b><span>I turn ideas into working products, with AI.</span></dt><dd>4 products, from idea to a working version: Miyad, Tura, Bli Letaem and Rounded.</dd></div>
+    <div class="tldr__row"><dt><b>Impact first</b><span>I fix what slows teams down.</span></dt><dd>SEO page production at Wix, from 2 weeks to 3 days.</dd></div>
+    <div class="tldr__row"><dt><b>Design minded</b><span>I care how things work, not just how they look.</span></dt><dd>Background in UX and frontend development.</dd></div>
+  </dl>
+  <p class="tldr__next"><b>Next</b>A product role between product thinking and building.</p>
+  <p class="ctas tldr__ctas"><a class="primary" href="#contact">Get in touch</a><a href="https://www.hadas-karni.com/cv.pdf">Download CV (PDF) <span class="arr">↓</span></a></p>
 </section>
 
 <!-- ================= CONTENTS ================= -->
