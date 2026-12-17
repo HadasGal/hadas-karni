@@ -1,4 +1,7 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/cv.pdf", "destination": "https://hadas-karni.vercel.app/cv.pdf", "permanent": false }
+  ]
 }
