@@ -132,10 +132,7 @@ html { scroll-padding-top: 64px; }
 .xo__again { min-height: 44px; padding: 0 18px; border: 1.5px solid #F2F1EE; background: transparent; color: #F2F1EE; font: 500 13px/1 var(--mono); cursor: pointer; }
 .xo__again[hidden] { display: none; }
 .xo__again:hover { background: #F2F1EE; color: #100186; }
-@media (min-width: 901px) {
-  .rh__panel { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(40px, 5vw, 80px); align-items: start; }
-  .xo { margin-top: clamp(12px, 2svh, 22px); }
-}
+@media (min-width: 901px) { .rh__panel .xo { display: none; } }
 .rh { background: rgba(162,162,162,.55); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); }
 [data-theme="dark"] .rh { background: color-mix(in srgb, var(--paper) 94%, transparent); }
 @media (max-width: 640px) { [data-theme="dark"] .rh { background: rgba(18,18,18,.5); } }

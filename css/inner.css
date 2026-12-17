@@ -109,7 +109,7 @@ a { color:inherit; } :focus-visible { outline:3px solid var(--accent); outline-o
 .xo__again { min-height:44px; padding:0 18px; border:1.5px solid #F2F1EE; background:transparent; color:#F2F1EE; font:500 13px/1 var(--mono); cursor:pointer; }
 .xo__again[hidden] { display:none; }
 .xo__again:hover { background:#F2F1EE; color:#100186; }
-@media (min-width:901px){ .bar__panel{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(40px,5vw,80px);align-items:start} .xo{margin-top:clamp(12px,2svh,22px)} }
+@media (min-width:901px){ .bar__panel .xo{display:none} }
 @media (prefers-reduced-motion:reduce){ .bar__panel{transition:none} }
 
 .pull--big { padding: 6px 0 6px 22px; border-inline-start-width: 6px; font: 700 clamp(36px,4.4vw,60px)/.95 var(--display); font-style: normal; text-transform: uppercase; }
