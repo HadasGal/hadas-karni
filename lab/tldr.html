@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A WhatsApp TL;DR, and why I am not building it · Hadas Karni</title>
+<meta name="description" content="Why a WhatsApp summary product is not worth building.">
+<script>(function(){var d=document.documentElement,t;try{t=localStorage.getItem('hk-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t})();</script>
+<link rel="stylesheet" href="../css/inner.css">
+</head>
+<body>
+<header class="bar" id="bar"><a class="mono" href="../index.html#lab">← Back to the issue</a><span class="mono bar__folio">From the Lab</span><div class="bar__r"><div class="bar__panel" id="bar-links"><nav class="bar__links" aria-label="Sections"><a href="../index.html#story"><span>04</span>The story</a><a href="../index.html#career"><span>10</span>Career</a><a href="../index.html#work"><span>16</span>Work</a><a href="../index.html#how"><span>26</span>How I work</a><a href="../index.html#lab"><span>28</span>Lab</a><a href="../index.html#brand"><span>29</span>Picaso</a><a href="#contact"><span>32</span>Contact</a></nav><section class="xo" data-xo aria-label="Tic tac toe"><p class="xo__k">Quick break</p><h2 class="xo__t">Tic tac toe against me?</h2><div class="xo__board"></div><p class="xo__status" aria-live="polite">Your move. You're X.</p><button class="xo__again" type="button" hidden>Play again</button></section></div><a class="tool" href="https://www.hadas-karni.com/cv.pdf">CV</a><button class="tool" id="theme" type="button" aria-label="Switch theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="mbtn" type="button" aria-expanded="false" aria-controls="bar-links" aria-label="Open menu"><span></span><span></span></button></div></header>
+<main>
+<section class="wrap hero"><p class="mono kick">From the Lab · Product call: not building</p><h1 class="title title--long">A WhatsApp TL;DR, and why I'm not building it</h1><p class="dek">End of the day, and hundreds of messages are waiting. What if there were a summary of what happened, what was decided, and what's already on the calendar?</p></section>
+<div class="wrap body">
+<section class="sec"><h2><span class="mono">01</span>The wall</h2><div class="prose"><p>I looked at how it could work and hit a technical wall: iOS doesn't let another app access WhatsApp messages. On Android there are workarounds, but on iPhone there aren't. Without iPhone support, many of the people who could benefit are left out.</p></div></section>
+<section class="sec"><h2><span class="mono">02</span>The lesson</h2><div class="prose"><p class="pull">A product that lives on someone else's data lives on their permission.</p><p>WhatsApp and Apple can close the door tomorrow, or build it themselves, and there I have no edge.</p></div></section>
+</div>
+</main>
+<section class="next"><div class="wrap"><a href="behavior.html"><span class="mono">Next in the lab</span><b>Designing behavior →</b></a></div></section>
+<footer class="foot" id="contact"><div class="wrap"><span>hadasi.gall@gmail.com · <a href="https://www.linkedin.com/in/hadasgall/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.hadas-karni.com/cv.pdf">CV (PDF)</a></span><span class="mono">© <span id="yr">2026</span> Hadas Karni</span></div></footer>
+<script>{const d=document.documentElement,b=document.getElementById('theme');const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();b.addEventListener('click',()=>{d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('hk-theme',d.dataset.theme)}catch(e){}});const bar=document.getElementById('bar'),mb=bar.querySelector('.mbtn');const close=()=>{bar.classList.remove('is-open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');document.body.style.overflow='';};mb.addEventListener('click',()=>{const o=bar.classList.toggle('is-open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':'';});bar.querySelectorAll('.bar__links a').forEach(a=>a.addEventListener('click',close));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bar.classList.contains('is-open')){close();mb.focus();}});}</script>
+<script src="../js/xo.js" defer></script>
+</body>
+</html>
