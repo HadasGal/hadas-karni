@@ -482,6 +482,10 @@ html { scroll-padding-top: 64px; }
 .cv-more[open] .cv-more__i::after { transform: translate(-50%, -50%) rotate(0deg); }
 .cv-more summary:hover .cv-more__t { color: #8FA2FF; }
 .cv-more .roles { margin-top: 0; }
+.cv-more { scroll-margin-top: 70px; }
+.cv-more[open] summary { position: sticky; top: 62px; z-index: 5; background: #111; border-bottom: 1px solid #3A3A3A; padding: 16px 0; }
+.cv-more[open] .cv-more__t { font-size: clamp(28px, 3vw, 40px); }
+.cv-more[open] .cv-more__s { display: none; }
 .cv-more .earlier { margin-bottom: clamp(36px, 5vw, 56px); }
 .roles { margin-top: clamp(72px, 9vw, 128px); }
 .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 3.5vw, 44px) 0; border-top: 1px solid #3A3A3A; }
@@ -1166,6 +1170,7 @@ if(rm){ws.forEach(([,w])=>w.forEach(x=>x.classList.add('on')));return;}
 let t=0;const run=()=>{t=0;const vh=innerHeight;ws.forEach(([el,w])=>{const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.4)));const n=Math.round(p*w.length);w.forEach((x,i)=>x.classList.toggle('on',i<n));});};
 addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run();})();
 </script>
+<script>(()=>{const d=document.querySelector('.cv-more');if(!d)return;d.addEventListener('toggle',()=>{if(!d.open&&d.getBoundingClientRect().top<0)d.scrollIntoView({behavior:'instant',block:'start'});});})();</script>
 <script src="js/xo.js" defer></script>
 </body>
 </html>
