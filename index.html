@@ -272,7 +272,14 @@ html { scroll-padding-top: 64px; }
 
 <!-- ================= EDITOR'S NOTE ================= -->
 <style>
-.tldr { padding: var(--sec) 0 0; scroll-margin-top: 64px; }
+.sheet { position: fixed; inset: 0; z-index: 60; overflow-y: auto; background: var(--paper); color: var(--ink); }
+.sheet[hidden] { display: none; }
+.sheet .folio > span:only-child { margin-inline-start: 0; }
+.sheet .tldr { padding: 76px 0 clamp(48px, 6vw, 80px); }
+.sheet__close { position: sticky; top: 12px; float: right; margin: 12px 12px 0 0; z-index: 2; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.sheet__close span { position: absolute; width: 18px; height: 1.5px; background: currentColor; transform: rotate(45deg); }
+.sheet__close span + span { transform: rotate(-45deg); }
+.tldr { padding: var(--sec) 0 0; }
 .tldr__t { margin-top: clamp(24px, 3vw, 40px); font: 700 clamp(48px, 7vw, 104px)/.86 var(--display); text-transform: uppercase; }
 .tldr__rows { margin: clamp(20px, 3vw, 36px) 0 0; border-top: 2px solid var(--ink); }
 .tldr__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line); }
@@ -296,18 +303,7 @@ html { scroll-padding-top: 64px; }
 .note__sweet b { color: var(--ink); }
 @media (max-width: 860px) { .note { grid-template-columns: minmax(0, 1fr); gap: 0; } .note__body { border-top: 0; } }
 </style>
-<section class="wrap tldr" id="tldr" aria-labelledby="h-tldr">
-  <div class="folio mono"><span>In 30 seconds</span><span>p. 02</span></div>
-  <h2 class="tldr__t" id="h-tldr">The short version</h2>
-  <dl class="tldr__rows">
-    <div class="tldr__row"><dt><b>Product thinker</b><span>I figure out what's worth building.</span></dt><dd>Rounded cut QA from 2 or 3 rounds to 1, once we moved it to the people who felt the problem.</dd></div>
-    <div class="tldr__row"><dt><b>Builder</b><span>I turn ideas into working products, with AI.</span></dt><dd>4 products, from idea to a working version: Miyad, Tura, Bli Letaem and Rounded.</dd></div>
-    <div class="tldr__row"><dt><b>Impact first</b><span>I fix what slows teams down.</span></dt><dd>SEO page production at Wix, from 2 weeks to 3 days.</dd></div>
-    <div class="tldr__row"><dt><b>Design minded</b><span>I care how things work, not just how they look.</span></dt><dd>Background in UX and frontend development.</dd></div>
-  </dl>
-  <p class="tldr__next"><b>Next</b>A product role between product thinking and building.</p>
-  <p class="ctas tldr__ctas"><a class="primary" href="#contact">Get in touch</a><a href="https://www.hadas-karni.com/cv.pdf">Download CV (PDF) <span class="arr">↓</span></a></p>
-</section>
+
 
 <!-- ================= CONTENTS ================= -->
 <style>
@@ -1201,6 +1197,31 @@ let t=0;const run=()=>{t=0;const vh=innerHeight;ws.forEach(([el,w])=>{const r=el
 addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(run)},{passive:true});addEventListener('resize',run);run();})();
 </script>
 <script>(()=>{const d=document.querySelector('.cv-more');if(!d)return;d.addEventListener('toggle',()=>{if(!d.open&&d.getBoundingClientRect().top<0)d.scrollIntoView({behavior:'instant',block:'start'});});})();</script>
+<div class="sheet" id="tldr" role="dialog" aria-modal="true" aria-labelledby="h-tldr" hidden>
+  <button class="sheet__close" type="button" aria-label="Close the short version"><span></span><span></span></button>
+  <section class="wrap tldr">
+  <div class="folio mono"><span>In 30 seconds</span></div>
+  <h2 class="tldr__t" id="h-tldr">The short version</h2>
+  <dl class="tldr__rows">
+    <div class="tldr__row"><dt><b>Product thinker</b><span>I figure out what's worth building.</span></dt><dd>Rounded cut QA from 2 or 3 rounds to 1, once we moved it to the people who felt the problem.</dd></div>
+    <div class="tldr__row"><dt><b>Builder</b><span>I turn ideas into working products, with AI.</span></dt><dd>4 products, from idea to a working version: Miyad, Tura, Bli Letaem and Rounded.</dd></div>
+    <div class="tldr__row"><dt><b>Impact first</b><span>I fix what slows teams down.</span></dt><dd>SEO page production at Wix, from 2 weeks to 3 days.</dd></div>
+    <div class="tldr__row"><dt><b>Design minded</b><span>I care how things work, not just how they look.</span></dt><dd>Background in UX and frontend development.</dd></div>
+  </dl>
+  <p class="tldr__next"><b>Next</b>A product role between product thinking and building.</p>
+  <p class="ctas tldr__ctas"><a class="primary" href="#contact">Get in touch</a><a href="https://www.hadas-karni.com/cv.pdf">Download CV (PDF) <span class="arr">↓</span></a></p>
+</section>
+</div>
+<script>
+(()=>{const sh=document.getElementById('tldr');if(!sh)return;const cl=sh.querySelector('.sheet__close');let last=null;
+const open=()=>{last=document.activeElement;sh.hidden=false;document.body.style.overflow='hidden';sh.scrollTop=0;cl.focus();};
+const close=()=>{sh.hidden=true;document.body.style.overflow='';if(location.hash==='#tldr')history.replaceState(null,'',location.pathname+location.search);if(last&&last.focus)last.focus();};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href$="#tldr"]');if(!a)return;e.preventDefault();setTimeout(open,0);});
+cl.addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden)close();});
+sh.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{sh.hidden=true;document.body.style.overflow='';}));
+if(location.hash==='#tldr')open();})();
+</script>
 <script src="js/xo.js" defer></script>
 </body>
 </html>
