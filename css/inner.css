@@ -110,6 +110,8 @@ a { color:inherit; } :focus-visible { outline:3px solid var(--accent); outline-o
 @media (min-width:901px){ .bar__panel{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(40px,5vw,80px);align-items:start} .xo{margin-top:clamp(12px,2svh,22px)} }
 @media (prefers-reduced-motion:reduce){ .bar__panel{transition:none} }
 
+.pull--big { padding: 6px 0 6px 22px; border-inline-start-width: 6px; font: 700 clamp(36px,4.4vw,60px)/.95 var(--display); font-style: normal; text-transform: uppercase; }
+.prose .pull--big { margin: 28px 0; }
 .demo-note { margin: 0 0 clamp(32px,4vw,48px); padding: 14px 18px; border-inline-start: 4px solid var(--accent); background: var(--sheet); font-size: 17px; line-height: 1.5; max-width: 70ch; }
 .demo-note b { font-weight: 700; }
 .worlds { margin-top:24px; display:grid; grid-template-columns:1.2fr 1fr; gap:16px; }
