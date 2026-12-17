@@ -709,7 +709,7 @@ html { scroll-padding-top: 64px; }
   .gallery .phone figcaption { font-size: 15px; }
   .gallery::after { content: ""; flex: 0 0 1px; }
 }
-@media (max-width: 640px) { .folio, .cover__foot { flex-direction: column; gap: 4px; } .colophon { flex-direction: column; gap: 4px; } }
+@media (max-width: 640px) { .cover__foot { flex-direction: column; gap: 4px; } .folio { flex-wrap: wrap; row-gap: 4px; } .folio > span:last-child { margin-inline-start: auto; } .colophon { flex-direction: column; gap: 4px; } }
 </style>
 <section class="work" id="work" aria-labelledby="h-work">
   <div class="wrap">
