@@ -93,6 +93,7 @@ a { color:inherit; } :focus-visible { outline:3px solid var(--accent); outline-o
 .bar__links a span { font:500 13px/1 var(--mono); color:var(--accent); min-width:2.5ch; }
 @media (max-width:900px){ .bar__folio{display:none} .bar{padding-inline:24px} }
 @media (max-width:560px){ .bar { padding-inline:18px; } }
+@media (max-width:640px){ .bar{background:rgba(162,162,162,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)} [data-theme="dark"] .bar{background:rgba(18,18,18,.5)} }
 .xo { margin-top:28px; padding:28px 20px 32px; background:var(--deep); color:#F2F1EE; display:flex; flex-direction:column; align-items:center; gap:12px; text-align:center; }
 .xo__k { font:500 13px/1.4 var(--mono); color:#CDD0F2; }
 .xo__t { margin:0; font:700 34px/.95 var(--display); text-transform:uppercase; }
